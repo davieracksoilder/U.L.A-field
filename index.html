@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A fictional archive documenting mysterious and unidentified lifeforms.">
+    <meta name="theme-color" content="#080909">
+    <title>Unknown Lifeform Database</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="#home" 
+            
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="#home">HOME</a>
+            <a href="#database">DATABASE</a>
+            <a href="#about">ABOUT</a>
+        </nav>
+        
+    </header>
+
+    <main id="home">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow">CLASSIFIED BIOLOGICAL ARCHIVE / PUBLIC ACCESS</p>
+                <h1 id="hero-title">UNIDENTIFIED<br><span>LIFEFORMS ARCHIVE.</span></h1>
+                <p class="hero-description">A research archive documenting unidentified organisms and unusual biological structures.</p>
+                <a class="primary-link" href="#database">EXPLORE DATABASE <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="hero-stamp" aria-hidden="true"><span>U.L.A</span><small>FIELD ARCHIVE<br>EST. 2017-2026</small></div>
+        </section>
+
+        <section class="database-section" id="database" aria-labelledby="database-title">
+            <div class="section-heading">
+                <div><p class="eyebrow">ARCHIVE INDEX / ENTITY RECORDS</p><h2 id="database-title">DISCOVERED ENTITIES</h2></div>
+                <p class="record-count" id="resultCount" aria-live="polite">03 RECORDS FOUND</p>
+            </div>
+            <div class="search-row">
+                <label class="search-label" for="searchInput">SEARCH ARCHIVE</label>
+                <input type="search" id="searchInput" placeholder="Search by name, ID, type, or habitat..." autocomplete="off">
+            </div>
+            <div class="classification-panel" aria-label="Entity classification filters">
+                <div class="classification-heading">
+                    <span class="eyebrow">CLASSIFICATION SYSTEM</span>
+                    <button id="clearFilters" class="clear-filters" type="button">CLEAR FILTERS <span aria-hidden="true">↺</span></button>
+                </div>
+                <div class="filter-grid">
+                    <label class="filter-control"><span>ORGANISM TYPE</span><select id="typeFilter"><option value="">ALL TYPES</option></select></label>
+                    <label class="filter-control"><span>THREAT LEVEL</span><select id="dangerFilter"><option value="">ALL LEVELS</option></select></label>
+                    <label class="filter-control"><span>RECORD STATUS</span><select id="statusFilter"><option value="">ALL STATUSES</option></select></label>
+                </div>
+            </div>
+
+            <div class="creature-container">
+                <article class="creature-card" data-id="001">
+                    <div class="creature-image"><img class="creature-card-photo" alt="The Watcher" loading="lazy"><div class="image-placeholder"><span>◉</span></div><span class="image-id">FILE 001</span></div>
+                    <div class="card-content"><div class="card-meta"><span>ENTITY-001</span><span class="danger danger-high">HIGH</span></div><h3>THE WATCHER</h3><p class="card-type">UNKNOWN HUMANOID ORGANISM</p><button class="detail-button" type="button" data-id="001">OPEN ENTITY FILE <span aria-hidden="true">↗</span></button></div>
+                </article>
+                <article class="creature-card" data-id="002">
+                    <div class="creature-image"><img class="creature-card-photo" alt="Mire Wraith" loading="lazy"><div class="image-placeholder"><span>⟁</span></div><span class="image-id">FILE 002</span></div>
+                    <div class="card-content"><div class="card-meta"><span>ENTITY-002</span><span class="danger danger-extreme">EXTREME</span></div><h3>MIRE WRAITH</h3><p class="card-type">AMPHIBIOUS ORGANISM</p><button class="detail-button" type="button" data-id="002">OPEN ENTITY FILE <span aria-hidden="true">↗</span></button></div>
+                </article>
+                <article class="creature-card" data-id="003">
+                    <div class="creature-image"><img class="creature-card-photo" alt="Skyborne" loading="lazy"><div class="image-placeholder"><span>✣</span></div><span class="image-id">FILE 003</span></div>
+                    <div class="card-content"><div class="card-meta"><span>ENTITY-003</span><span class="danger danger-unknown">UNKNOWN</span></div><h3>SKYBORNE</h3><p class="card-type">UNKNOWN FLYING ORGANISM</p><button class="detail-button" type="button" data-id="003">OPEN ENTITY FILE <span aria-hidden="true">↗</span></button></div>
+                </article>
+            </div>
+            <p class="no-results" id="noResults" hidden>NO MATCHING RECORDS FOUND.</p>
+        </section>
+
+        <section class="about-section" id="about">
+            <p class="eyebrow">ABOUT THIS PROJECT</p>
+            <h2>A collection of data <br><span>on unidentified organisms.</span></h2>
+            <p>This is a fictional biological archive for documenting mysterious lifeforms, their characteristics, and reported encounters.</p>
+            <p class="creator-credit">Made by <a href="https://www.instagram.com/dave_001o?dmpr=MTRyNHBmMXVraWNzdw==" target="_blank" rel="noopener noreferrer">@Dave_001o</a></p>
+        </section>
+    </main>
+
+    <div id="creatureModal" class="modal" aria-hidden="true">
+        <section class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+            <button id="closeModal" class="close-button" type="button" aria-label="Close entity file">×</button>
+            <div class="profile-heading"><p class="modal-kicker" id="modalCode">ENTITY FILE</p><h2 id="modalTitle">ENTITY NAME</h2><p class="profile-subtitle" id="modalSubtitle">BIOLOGICAL PROFILE</p></div>
+            <div class="profile-tabs" role="tablist" aria-label="Entity profile sections">
+                <button class="profile-tab active" id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="panel-overview" data-tab="overview">OVERVIEW</button>
+                <button class="profile-tab" id="tab-biology" type="button" role="tab" aria-selected="false" aria-controls="panel-biology" data-tab="biology" tabindex="-1">BIOLOGY</button>
+                <button class="profile-tab" id="tab-behavior" type="button" role="tab" aria-selected="false" aria-controls="panel-behavior" data-tab="behavior" tabindex="-1">BEHAVIOR</button>
+                <button class="profile-tab" id="tab-history" type="button" role="tab" aria-selected="false" aria-controls="panel-history" data-tab="history" tabindex="-1">ORIGIN & HISTORY</button>
+                <button class="profile-tab" id="tab-gallery" type="button" role="tab" aria-selected="false" aria-controls="panel-gallery" data-tab="gallery" tabindex="-1">GALLERY</button>
+            </div>
+
+            <div class="profile-panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" data-panel="overview">
+                <div class="overview-layout">
+                    <div class="profile-image-frame"><img id="modalImage" class="profile-main-image" alt="" hidden><div id="modalImagePlaceholder" class="image-placeholder profile-placeholder"><span>◉</span><small>IMAGE NOT AVAILABLE</small></div><span class="image-caption" id="modalImageCaption">PRIMARY SPECIMEN IMAGE</span></div>
+                    <div class="overview-copy"><p class="panel-label">SUMMARY / CURRENT RECORD</p><p id="modalDescription" class="modal-description"></p><div class="information">
+                        <div><span>TYPE</span><strong id="modalType"></strong></div><div><span>HABITAT</span><strong id="modalHabitat"></strong></div><div><span>DANGER LEVEL</span><strong id="modalDanger"></strong></div><div><span>STATUS</span><strong id="modalStatus"></strong></div>
+                    </div></div>
+                </div>
+                <p class="record-footnote">RECORD CONTENT REFLECTS THE CURRENT ARCHIVE.</p>
+            </div>
+
+            <div class="profile-panel" id="panel-biology" role="tabpanel" aria-labelledby="tab-biology" data-panel="biology" hidden>
+                <p class="panel-label">BIOLOGICAL DATA / SPECIMEN ANALYSIS</p>
+                <div class="record-grid">
+                    <article class="record-block"><span>01 / PHYSICAL APPEARANCE</span><p id="bioAppearance"></p></article>
+                    <article class="record-block"><span>02 / BIOLOGICAL STRUCTURE</span><p id="bioStructure"></p></article>
+                    <article class="record-block"><span>03 / ABILITIES & ADAPTATIONS</span><p id="bioAbilities"></p></article>
+                    <article class="record-block"><span>04 / SPECIMEN CLASSIFICATION</span><p id="bioClassification"></p></article>
+                </div>
+            </div>
+
+            <div class="profile-panel" id="panel-behavior" role="tabpanel" aria-labelledby="tab-behavior" data-panel="behavior" hidden>
+                <p class="panel-label">OBSERVATIONAL DATA / ACTIVITY</p>
+                <div class="record-grid">
+                    <article class="record-block"><span>01 / KNOWN BEHAVIOR</span><p id="behaviorKnown"></p></article>
+                    <article class="record-block"><span>02 / OBSERVED ACTIVITY</span><p id="behaviorActivity"></p></article>
+                    <article class="record-block"><span>03 / INTERACTION WITH ENVIRONMENT</span><p id="behaviorEnvironment"></p></article>
+                    <article class="record-block"><span>04 / THREAT NOTES</span><p id="behaviorThreat"></p></article>
+                </div>
+            </div>
+
+            <div class="profile-panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" data-panel="history" hidden>
+                <p class="panel-label">ORIGIN & DISCOVERY / ARCHIVE CHRONOLOGY</p>
+                <div class="record-grid">
+                    <article class="record-block"><span>01 / ORIGIN</span><p id="historyOrigin"></p></article>
+                    <article class="record-block"><span>02 / DISCOVERY HISTORY</span><p id="historyDiscovery"></p></article>
+                    <article class="record-block"><span>03 / KNOWN LOCATIONS</span><p id="historyLocations"></p></article>
+                    <article class="record-block"><span>04 / RESEARCH NOTES</span><p id="historyNotes"></p></article>
+                </div>
+            </div>
+
+            <div class="profile-panel" id="panel-gallery" role="tabpanel" aria-labelledby="tab-gallery" data-panel="gallery" hidden>
+                <p class="panel-label">VISUAL EVIDENCE / IMAGE RECORDS</p>
+                <div class="gallery-viewer"><div class="gallery-main-frame"><img id="galleryMainImage" alt="Selected entity gallery image" hidden><div id="galleryMainPlaceholder" class="image-placeholder"><span>◉</span><small>NO IMAGE LOADED</small></div></div><p id="galleryCaption" class="gallery-caption">NO IMAGE SELECTED</p><div id="galleryThumbnails" class="gallery-thumbnails" aria-label="Gallery image selection"></div></div>
+            </div>
+            <p class="modal-notice">END OF AVAILABLE RECORD <span>·</span> U.L.A. ARCHIVE</p>
+        </section>
+    </div>
+
+    <footer><span>UNIDENTIFIED LIFEFORMS AGENCY</span><span>FICTIONAL ARCHIVE · © 2026</span></footer>
+    <script src="script.js"></script>
+</body>
+</html>
